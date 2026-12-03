@@ -1,0 +1,13 @@
+# Versiones del servidor de /entregas (Python 3.12). Entrena y guarda tus modelos con estas
+# versiones para que el servidor pueda cargarlos (un .joblib de otra versión de sklearn puede fallar).
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+onnxruntime==1.32.0
+
+# Solo en tu ordenador, para exportar a ONNX (el servidor no los tiene):
+# skl2onnx   modelos de sklearn
+# tf2onnx    redes de Keras y TensorFlow
+# torch      torch.onnx.export para redes de PyTorch

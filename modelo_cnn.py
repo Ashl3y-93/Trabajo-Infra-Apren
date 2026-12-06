@@ -1,14 +1,3 @@
-"""Inferencia de la CNN de dibujos en el aire.
-
-Este archivo implementa el contrato que usa la plataforma:
-    DATASET = "posiciones"
-    cargar(ruta) -> abre el archivo ONNX
-    predecir(modelo, df) -> {drawing_id: etiqueta_texto}
-
-PyTorch solo se usa en el notebook para entrenar. Aquí la predicción se ejecuta
-con ONNX Runtime, que sí está disponible en el servidor.
-"""
-
 import numpy as np
 import pandas as pd
 import onnxruntime as ort
@@ -31,7 +20,6 @@ def _rasterizar_plano(
     codificar_orden: bool = False,
 ) -> np.ndarray:
     """Convierte dos coordenadas del dibujo en una imagen 2D de valores 0..1.
-
     Cada trazo se dibuja por separado para no inventar líneas al levantar el
     lápiz. La misma escala en ambos ejes conserva la forma del símbolo.
     """
